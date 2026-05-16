@@ -1,0 +1,1264 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>权智聘 - 完整业务流程版</title>
+  <!-- 引入Tailwind CSS & Font Awesome -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <!-- 自定义配置 -->
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            primary: '#165DFF', // 主科技蓝
+            secondary: '#E8F3FF', // 浅蓝背景
+            dark: '#333333',
+            light: '#F5F7FA',
+            enterprise: '#4096ff', // 企业端蓝色
+            student: '#722ed1',   // 学生端紫色
+            im: '#f5222d',        // IM对话红色
+            common: '#faad14'     // 通用黄色
+          },
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif']
+          },
+        },
+      },
+    };
+  </script>
+  <style type="text/tailwindcss">
+    @layer utilities {
+      .content-auto { content-visibility: auto; }
+      .scroll-smooth { scroll-behavior: smooth; }
+      .card-shadow { box-shadow: 0 4px 20px rgba(22, 93, 255, 0.1); }
+      .nav-shadow { box-shadow: 0 2px 10px rgba(0,0,0,0.05); }
+      .tag-hover { @apply hover:bg-primary/10 transition-all cursor-pointer; }
+      .page-hidden { @apply hidden; }
+      .applied { @apply bg-green-100 text-green-600; } /* 新增：已投递样式 */
+      .invited { @apply bg-green-100 text-green-600; } /* 新增：已邀约样式 */
+      .match-skill { @apply bg-green-100 text-green-700 px-1.5 py-0.5 rounded text-xs mr-1 mb-1 inline-block; }
+      .unmatch-skill { @apply bg-red-100 text-red-700 px-1.5 py-0.5 rounded text-xs mr-1 mb-1 inline-block; }
+    }
+  </style>
+</head>
+<body class="bg-light text-dark scroll-smooth">
+  <!-- 1. 登录/注册页（默认显示） -->
+  <div id="loginPage" class="min-h-screen flex items-center justify-center p-4">
+    <div class="w-full max-w-md bg-white rounded-xl p-8 card-shadow">
+      <div class="text-center mb-8">
+        <div class="text-primary text-4xl mb-2"><i class="fa-solid fa-briefcase"></i></div>
+        <h1 class="text-2xl font-bold text-primary">权智聘</h1>
+        <p class="text-sm text-gray-500">基于可调权重混合匹配算法</p>
+      </div>
+
+      <!-- 登录/注册切换 -->
+      <div class="flex mb-6 border-b">
+        <button id="loginTab" class="flex-1 py-2 text-primary font-medium border-b-2 border-primary">登录</button>
+        <button id="registerTab" class="flex-1 py-2 text-gray-500 font-medium">注册</button>
+      </div>
+
+      <!-- 登录表单 -->
+      <div id="loginForm">
+        <div class="mb-4">
+          <label class="block text-sm font-medium mb-2">账号</label>
+          <input type="text" id="loginAccount" placeholder="请输入手机号/用户名" 
+                 class="w-full p-2 border border-gray-200 rounded-lg outline-none focus:border-primary">
+        </div>
+        <div class="mb-6">
+          <label class="block text-sm font-medium mb-2">密码</label>
+          <input type="password" id="loginPwd" placeholder="请输入密码" 
+                 class="w-full p-2 border border-gray-200 rounded-lg outline-none focus:border-primary">
+        </div>
+
+        <!-- 身份选择（核心：登录页选择身份） -->
+        <div class="mb-6">
+          <label class="block text-sm font-medium mb-2">身份选择</label>
+          <div class="flex gap-4">
+            <label class="flex items-center gap-2 cursor-pointer">
+              <input type="radio" name="identity" value="student" checked 
+                     class="accent-student">
+              <span class="text-student"><i class="fa-solid fa-user-graduate mr-1"></i>学生</span>
+            </label>
+            <label class="flex items-center gap-2 cursor-pointer">
+              <input type="radio" name="identity" value="enterprise" 
+                     class="accent-enterprise">
+              <span class="text-enterprise"><i class="fa-solid fa-building mr-1"></i>企业</span>
+            </label>
+          </div>
+        </div>
+
+        <button id="loginBtn" class="w-full py-3 bg-primary text-white rounded-lg font-medium hover:bg-primary/90 transition-all">
+          登录
+        </button>
+      </div>
+
+      <!-- 注册表单（默认隐藏） -->
+      <div id="registerForm" class="hidden">
+        <div class="mb-4">
+          <label class="block text-sm font-medium mb-2">用户名</label>
+          <input type="text" id="regName" placeholder="请输入用户名" 
+                 class="w-full p-2 border border-gray-200 rounded-lg outline-none focus:border-primary">
+        </div>
+        <div class="mb-4">
+          <label class="block text-sm font-medium mb-2">手机号</label>
+          <input type="tel" id="regPhone" placeholder="请输入手机号" 
+                 class="w-full p-2 border border-gray-200 rounded-lg outline-none focus:border-primary">
+        </div>
+        <div class="mb-4">
+          <label class="block text-sm font-medium mb-2">密码</label>
+          <input type="password" id="regPwd" placeholder="请输入密码" 
+                 class="w-full p-2 border border-gray-200 rounded-lg outline-none focus:border-primary">
+        </div>
+        <div class="mb-6">
+          <label class="block text-sm font-medium mb-2">身份选择</label>
+          <div class="flex gap-4">
+            <label class="flex items-center gap-2 cursor-pointer">
+              <input type="radio" name="regIdentity" value="student" checked 
+                     class="accent-student">
+              <span class="text-student"><i class="fa-solid fa-user-graduate mr-1"></i>学生</span>
+            </label>
+            <label class="flex items-center gap-2 cursor-pointer">
+              <input type="radio" name="regIdentity" value="enterprise" 
+                     class="accent-enterprise">
+              <span class="text-enterprise"><i class="fa-solid fa-building mr-1"></i>企业</span>
+            </label>
+          </div>
+        </div>
+        <button id="registerBtn" class="w-full py-3 bg-primary text-white rounded-lg font-medium hover:bg-primary/90 transition-all">
+          注册
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 2. 学生端完整流程页（默认隐藏） -->
+  <div id="studentMainPage" class="page-hidden">
+    <!-- 顶部导航 -->
+    <nav class="fixed top-0 left-0 w-full bg-white nav-shadow z-50">
+      <div class="max-w-7xl mx-auto px-4 py-3 flex items-center justify-between">
+        <div class="flex items-center gap-3">
+          <div class="text-primary text-3xl"><i class="fa-solid fa-briefcase"></i></div>
+          <div>
+            <h1 class="text-xl font-bold text-primary">权智聘 - 学生端</h1>
+            <p class="text-xs text-gray-500">按个人偏好匹配岗位</p>
+          </div>
+        </div>
+        <button id="logoutBtn" class="px-3 py-1 bg-gray-100 text-gray-700 rounded-lg text-sm hover:bg-gray-200">
+          <i class="fa-solid fa-sign-out mr-1"></i>退出登录
+        </button>
+      </div>
+    </nav>
+
+    <!-- 学生端流程步骤 -->
+    <section class="pt-24 pb-16 px-4 max-w-7xl mx-auto">
+      <!-- 步骤导航 -->
+      <div class="flex flex-wrap gap-2 mb-8">
+        <button class="step-btn px-4 py-2 bg-student text-white rounded-lg" data-step="1">1. 填写简历</button>
+        <button class="step-btn px-4 py-2 bg-gray-200 text-gray-600 rounded-lg" data-step="2">2. 设置偏好权重</button>
+        <button class="step-btn px-4 py-2 bg-gray-200 text-gray-600 rounded-lg" data-step="3">3. 岗位匹配推荐</button>
+        <button class="step-btn px-4 py-2 bg-gray-200 text-gray-600 rounded-lg" data-step="4">4. 人才市场投递</button>
+        <button class="step-btn px-4 py-2 bg-gray-200 text-gray-600 rounded-lg" data-step="5">5. 社区互动/付费服务</button>
+      </div>
+
+      <!-- 步骤1：填写简历（分级加密） -->
+      <div class="step-content" data-step="1">
+        <div class="bg-white rounded-xl p-6 card-shadow">
+          <h3 class="text-lg font-bold mb-5 text-student flex items-center">
+            <i class="fa-solid fa-file-alt mr-2"></i>填写简历（分级加密）
+          </h3>
+          <div class="space-y-4">
+            <div>
+              <label class="block text-sm font-medium mb-2">姓名</label>
+              <input type="text" placeholder="请输入姓名" class="w-full p-2 border border-gray-200 rounded-lg outline-none focus:border-student">
+            </div>
+            <div>
+              <label class="block text-sm font-medium mb-2">专业</label>
+              <select class="w-full p-2 border border-gray-200 rounded-lg outline-none focus:border-student">
+                <option>计算机科学与技术</option>
+                <option>金融数学</option>
+                <option>数据科学与大数据技术</option>
+                <option>会计学</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-sm font-medium mb-2">核心技能（多选）</label>
+              <div class="flex flex-wrap gap-2" id="studentSkillTags">
+                <span class="skill-tag px-2 py-1 bg-secondary rounded text-xs tag-hover" data-skill="Python">Python</span>
+                <span class="skill-tag px-2 py-1 bg-secondary rounded text-xs tag-hover" data-skill="Java">Java</span>
+                <span class="skill-tag px-2 py-1 bg-secondary rounded text-xs tag-hover" data-skill="SQL">SQL</span>
+                <span class="skill-tag px-2 py-1 bg-secondary rounded text-xs tag-hover" data-skill="数据分析">数据分析</span>
+                <span class="skill-tag px-2 py-1 bg-secondary rounded text-xs tag-hover" data-skill="可视化">可视化</span>
+                <span class="skill-tag px-2 py-1 bg-secondary rounded text-xs tag-hover" data-skill="SpringBoot">SpringBoot</span>
+                <span class="skill-tag px-2 py-1 bg-secondary rounded text-xs tag-hover" data-skill="MySQL">MySQL</span>
+              </div>
+            </div>
+            <div>
+              <label class="block text-sm font-medium mb-2">简历加密等级</label>
+              <div class="flex gap-4">
+                <label class="flex items-center gap-2 cursor-pointer">
+                  <input type="radio" name="encrypt" value="1" checked class="accent-student">
+                  <span>基础加密（仅展示公开信息）</span>
+                </label>
+                <label class="flex items-center gap-2 cursor-pointer">
+                  <input type="radio" name="encrypt" value="2" class="accent-student">
+                  <span>高级加密（仅匹配企业可见）</span>
+                </label>
+              </div>
+            </div>
+            <button class="next-step px-4 py-2 bg-student text-white rounded-lg hover:bg-student/90 transition-all">
+              下一步：设置偏好权重
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- 步骤2：设置个人偏好权重 -->
+      <div class="step-content hidden" data-step="2">
+        <div class="bg-white rounded-xl p-6 card-shadow">
+          <h3 class="text-lg font-bold mb-5 text-student flex items-center">
+            <i class="fa-solid fa-sliders mr-2"></i>设置个人偏好权重
+          </h3>
+          <div class="space-y-6">
+            <div>
+              <label class="block text-sm font-medium mb-2">技能匹配权重 <span id="skillWeightVal" class="text-student">60</span>%</label>
+              <input type="range" min="0" max="100" value="60" class="w-full accent-student" id="skillWeight">
+            </div>
+            <div>
+              <label class="block text-sm font-medium mb-2">实践经历权重 <span id="expWeightVal" class="text-student">30</span>%</label>
+              <input type="range" min="0" max="100" value="30" class="w-full accent-student" id="expWeight">
+            </div>
+            <div>
+              <label class="block text-sm font-medium mb-2">城市偏好权重 <span id="cityWeightVal" class="text-student">10</span>%</label>
+              <input type="range" min="0" max="100" value="10" class="w-full accent-student" id="cityWeight">
+            </div>
+            <div class="flex gap-4">
+              <button class="prev-step px-4 py-2 bg-gray-200 text-gray-700 rounded-lg hover:bg-gray-300 transition-all">
+                上一步
+              </button>
+              <button class="next-step px-4 py-2 bg-student text-white rounded-lg hover:bg-student/90 transition-all">
+                下一步：岗位匹配推荐
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 步骤3：岗位匹配推荐（优化技能匹配展示） -->
+      <div class="step-content hidden" data-step="3">
+        <div class="bg-white rounded-xl p-6 card-shadow">
+          <h3 class="text-lg font-bold mb-5 text-student flex items-center">
+            <i class="fa-solid fa-magnifying-glass-chart mr-2"></i>岗位匹配推荐（按学生偏好）
+          </h3>
+          <div id="studentMatchResult" class="space-y-4">
+            <!-- 动态生成匹配结果 -->
+          </div>
+          <div class="flex gap-4 mt-6">
+            <button class="prev-step px-4 py-2 bg-gray-200 text-gray-700 rounded-lg hover:bg-gray-300 transition-all">
+              上一步
+            </button>
+            <button class="next-step px-4 py-2 bg-student text-white rounded-lg hover:bg-student/90 transition-all">
+              下一步：人才市场投递
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- 步骤4：人才市场（浏览投递） -->
+      <div class="step-content hidden" data-step="4">
+        <div class="bg-white rounded-xl p-6 card-shadow">
+          <h3 class="text-lg font-bold mb-5 text-student flex items-center">
+            <i class="fa-solid fa-bullhorn mr-2"></i>人才市场（浏览投递）
+          </h3>
+          <div class="space-y-4 mb-6">
+            <div class="p-4 border border-gray-200 rounded-lg hover:border-student transition-all">
+              <div class="flex justify-between items-center mb-2">
+                <h4 class="font-bold">数据分析师 - 字节跳动</h4>
+                <button class="apply-btn px-2 py-1 bg-student/10 text-student rounded text-xs hover:bg-student/20" data-job="字节跳动-数据分析师">
+                  <i class="fa-solid fa-paper-plane mr-1"></i>投递
+                </button>
+              </div>
+              <p class="text-xs text-gray-600 mb-2">工作地点：北京</p>
+              <div class="mb-2">
+                <span class="text-xs font-medium text-gray-700">技能要求：</span>
+                <div class="flex flex-wrap mt-1" id="job1Skills">
+                  <span class="skill-tag px-2 py-1 bg-secondary rounded text-xs">Python</span>
+                  <span class="skill-tag px-2 py-1 bg-secondary rounded text-xs">SQL</span>
+                  <span class="skill-tag px-2 py-1 bg-secondary rounded text-xs">数据分析</span>
+                  <span class="skill-tag px-2 py-1 bg-secondary rounded text-xs">可视化</span>
+                </div>
+              </div>
+              <div class="skill-match-result text-xs text-gray-600"></div>
+            </div>
+            <div class="p-4 border border-gray-200 rounded-lg hover:border-student transition-all">
+              <div class="flex justify-between items-center mb-2">
+                <h4 class="font-bold">后端开发 - 阿里云</h4>
+                <button class="apply-btn px-2 py-1 bg-student/10 text-student rounded text-xs hover:bg-student/20" data-job="阿里云-后端开发">
+                  <i class="fa-solid fa-paper-plane mr-1"></i>投递
+                </button>
+              </div>
+              <p class="text-xs text-gray-600 mb-2">工作地点：杭州</p>
+              <div class="mb-2">
+                <span class="text-xs font-medium text-gray-700">技能要求：</span>
+                <div class="flex flex-wrap mt-1" id="job2Skills">
+                  <span class="skill-tag px-2 py-1 bg-secondary rounded text-xs">Java</span>
+                  <span class="skill-tag px-2 py-1 bg-secondary rounded text-xs">SpringBoot</span>
+                  <span class="skill-tag px-2 py-1 bg-secondary rounded text-xs">MySQL</span>
+                </div>
+              </div>
+              <div class="skill-match-result text-xs text-gray-600"></div>
+            </div>
+          </div>
+          <div class="flex gap-4">
+            <button class="prev-step px-4 py-2 bg-gray-200 text-gray-700 rounded-lg hover:bg-gray-300 transition-all">
+              上一步
+            </button>
+            <button class="next-step px-4 py-2 bg-student text-white rounded-lg hover:bg-student/90 transition-all">
+              下一步：社区互动/付费服务
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- 步骤5：社区互动/付费服务 -->
+      <div class="step-content hidden" data-step="5">
+        <div class="bg-white rounded-xl p-6 card-shadow">
+          <h3 class="text-lg font-bold mb-5 text-student flex items-center">
+            <i class="fa-solid fa-comments-dollar mr-2"></i>社区互动/付费服务
+          </h3>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
+            <!-- 社区互动 -->
+            <div class="border border-gray-200 rounded-lg p-4">
+              <h4 class="font-bold mb-3 text-student">社区互动</h4>
+              <div class="space-y-3">
+                <div class="flex gap-3">
+                  <textarea placeholder="发布求职帖/提问..." class="flex-1 p-2 border border-gray-200 rounded-lg text-xs outline-none focus:border-student"></textarea>
+                  <button class="px-2 py-1 bg-student text-white rounded text-xs">发布</button>
+                </div>
+                <div class="p-2 bg-gray-50 rounded-lg text-xs">
+                  <p class="font-medium">用户123：求数据分析岗位面试经验 📝</p>
+                  <p class="text-gray-600 mt-1">评论(5) | 点赞(12)</p>
+                </div>
+              </div>
+            </div>
+            <!-- 付费服务 -->
+            <div class="border border-gray-200 rounded-lg p-4">
+              <h4 class="font-bold mb-3 text-student">付费服务</h4>
+              <div class="space-y-3">
+                <div class="flex justify-between items-center p-2 border-b border-gray-100">
+                  <span class="text-sm">简历缺点分析</span>
+                  <button class="px-2 py-1 bg-im text-white rounded text-xs">¥9.9 购买</button>
+                </div>
+                <div class="flex justify-between items-center p-2 border-b border-gray-100">
+                  <span class="text-sm">名师直播课</span>
+                  <button class="px-2 py-1 bg-im text-white rounded text-xs">预约/单课买</button>
+                </div>
+                <div class="flex justify-between items-center p-2">
+                  <span class="text-sm">职业指导报告单</span>
+                  <button class="px-2 py-1 bg-im text-white rounded text-xs">咨询师接单</button>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="flex gap-4">
+            <button class="prev-step px-4 py-2 bg-gray-200 text-gray-700 rounded-lg hover:bg-gray-300 transition-all">
+              上一步
+            </button>
+            <button id="studentSettlementBtn" class="px-4 py-2 bg-common text-white rounded-lg hover:bg-common/90 transition-all">
+              <i class="fa-solid fa-calculator mr-1"></i>结算中心
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- 3. 企业端完整流程页（默认隐藏） -->
+  <div id="enterpriseMainPage" class="page-hidden">
+    <!-- 顶部导航 -->
+    <nav class="fixed top-0 left-0 w-full bg-white nav-shadow z-50">
+      <div class="max-w-7xl mx-auto px-4 py-3 flex items-center justify-between">
+        <div class="flex items-center gap-3">
+          <div class="text-primary text-3xl"><i class="fa-solid fa-briefcase"></i></div>
+          <div>
+            <h1 class="text-xl font-bold text-primary">权智聘 - 企业端</h1>
+            <p class="text-xs text-gray-500">按企业权重反向推荐人才</p>
+          </div>
+        </div>
+        <button id="entLogoutBtn" class="px-3 py-1 bg-gray-100 text-gray-700 rounded-lg text-sm hover:bg-gray-200">
+          <i class="fa-solid fa-sign-out mr-1"></i>退出登录
+        </button>
+      </div>
+    </nav>
+
+    <!-- 企业端流程步骤 -->
+    <section class="pt-24 pb-16 px-4 max-w-7xl mx-auto">
+      <!-- 步骤导航 -->
+      <div class="flex flex-wrap gap-2 mb-8">
+        <button class="ent-step-btn px-4 py-2 bg-enterprise text-white rounded-lg" data-step="1">1. 上传执照审核</button>
+        <button class="ent-step-btn px-4 py-2 bg-gray-200 text-gray-600 rounded-lg" data-step="2">2. 发布岗位+设置权重</button>
+        <button class="ent-step-btn px-4 py-2 bg-gray-200 text-gray-600 rounded-lg" data-step="3">3. 人才匹配推荐</button>
+        <button class="ent-step-btn px-4 py-2 bg-gray-200 text-gray-600 rounded-lg" data-step="4">4. 人才市场邀约</button>
+        <button class="ent-step-btn px-4 py-2 bg-gray-200 text-gray-600 rounded-lg" data-step="5">5. IM对话/解锁联系方式</button>
+      </div>
+
+      <!-- 步骤1：上传执照审核 -->
+      <div class="ent-step-content" data-step="1">
+        <div class="bg-white rounded-xl p-6 card-shadow">
+          <h3 class="text-lg font-bold mb-5 text-enterprise flex items-center">
+            <i class="fa-solid fa-file-contract mr-2"></i>上传执照审核
+          </h3>
+          <div class="space-y-4">
+            <div>
+              <label class="block text-sm font-medium mb-2">企业名称</label>
+              <input type="text" placeholder="请输入企业全称" class="w-full p-2 border border-gray-200 rounded-lg outline-none focus:border-enterprise">
+            </div>
+            <div>
+              <label class="block text-sm font-medium mb-2">营业执照上传</label>
+              <div class="w-full h-32 border-2 border-dashed border-gray-200 rounded-lg flex items-center justify-center hover:border-enterprise transition-all cursor-pointer">
+                <div class="text-center text-gray-400">
+                  <i class="fa-solid fa-upload text-2xl mb-2"></i>
+                  <p class="text-xs">点击上传营业执照图片</p>
+                </div>
+              </div>
+              <p class="text-xs text-gray-500 mt-2">审核状态：待审核（模拟审核通过）</p>
+            </div>
+            <button class="ent-next-step px-4 py-2 bg-enterprise text-white rounded-lg hover:bg-enterprise/90 transition-all">
+              下一步：发布岗位+设置权重
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- 步骤2：发布岗位+设置企业权重 -->
+      <div class="ent-step-content hidden" data-step="2">
+        <div class="bg-white rounded-xl p-6 card-shadow">
+          <h3 class="text-lg font-bold mb-5 text-enterprise flex items-center">
+            <i class="fa-solid fa-briefcase mr-2"></i>发布岗位+设置企业权重
+          </h3>
+          <div class="space-y-6">
+            <div>
+              <label class="block text-sm font-medium mb-2">岗位名称</label>
+              <input type="text" placeholder="如：数据分析师" class="w-full p-2 border border-gray-200 rounded-lg outline-none focus:border-enterprise">
+            </div>
+            <div>
+              <label class="block text-sm font-medium mb-2">所需技能（多选）</label>
+              <div class="flex flex-wrap gap-2" id="enterpriseSkillTags">
+                <span class="com-skill px-2 py-1 bg-secondary rounded text-xs tag-hover" data-skill="Python">Python</span>
+                <span class="com-skill px-2 py-1 bg-secondary rounded text-xs tag-hover" data-skill="SQL">SQL</span>
+                <span class="com-skill px-2 py-1 bg-secondary rounded text-xs tag-hover" data-skill="数据分析">数据分析</span>
+                <span class="com-skill px-2 py-1 bg-secondary rounded text-xs tag-hover" data-skill="Java">Java</span>
+                <span class="com-skill px-2 py-1 bg-secondary rounded text-xs tag-hover" data-skill="机器学习">机器学习</span>
+              </div>
+            </div>
+            <div>
+              <label class="block text-sm font-medium mb-2">技能权重 <span id="entSkillWeightVal" class="text-enterprise">70</span>%</label>
+              <input type="range" min="0" max="100" value="70" class="w-full accent-enterprise" id="entSkillWeight">
+            </div>
+            <div>
+              <label class="block text-sm font-medium mb-2">学历权重 <span id="entEduWeightVal" class="text-enterprise">20</span>%</label>
+              <input type="range" min="0" max="100" value="20" class="w-full accent-enterprise" id="entEduWeight">
+            </div>
+            <div>
+              <label class="block text-sm font-medium mb-2">经验权重 <span id="entExpWeightVal" class="text-enterprise">10</span>%</label>
+              <input type="range" min="0" max="100" value="10" class="w-full accent-enterprise" id="entExpWeight">
+            </div>
+            <div class="flex gap-4">
+              <button class="ent-prev-step px-4 py-2 bg-gray-200 text-gray-700 rounded-lg hover:bg-gray-300 transition-all">
+                上一步
+              </button>
+              <button class="ent-next-step px-4 py-2 bg-enterprise text-white rounded-lg hover:bg-enterprise/90 transition-all">
+                下一步：人才匹配推荐
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 步骤3：人才匹配推荐（优化技能匹配展示） -->
+      <div class="ent-step-content hidden" data-step="3">
+        <div class="bg-white rounded-xl p-6 card-shadow">
+          <h3 class="text-lg font-bold mb-5 text-enterprise flex items-center">
+            <i class="fa-solid fa-users-line mr-2"></i>人才匹配推荐（按企业权重）
+          </h3>
+          <div id="enterpriseMatchResult" class="space-y-4">
+            <!-- 动态生成匹配结果 -->
+          </div>
+          <div class="flex gap-4 mt-6">
+            <button class="ent-prev-step px-4 py-2 bg-gray-200 text-gray-700 rounded-lg hover:bg-gray-300 transition-all">
+              上一步
+            </button>
+            <button class="ent-next-step px-4 py-2 bg-enterprise text-white rounded-lg hover:bg-enterprise/90 transition-all">
+              下一步：人才市场邀约
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- 步骤4：人才市场（浏览邀约） -->
+      <div class="ent-step-content hidden" data-step="4">
+        <div class="bg-white rounded-xl p-6 card-shadow">
+          <h3 class="text-lg font-bold mb-5 text-enterprise flex items-center">
+            <i class="fa-solid fa-address-book mr-2"></i>人才市场（浏览邀约）
+          </h3>
+          <div class="space-y-4 mb-6">
+            <div class="p-4 border border-gray-200 rounded-lg hover:border-enterprise transition-all">
+              <div class="flex justify-between items-center mb-2">
+                <h4 class="font-bold">张三 - 数据科学（985院校）</h4>
+                <button class="invite-btn px-2 py-1 bg-enterprise/10 text-enterprise rounded text-xs hover:bg-enterprise/20" data-candidate="张三">
+                  <i class="fa-solid fa-envelope mr-1"></i>邀约
+                </button>
+              </div>
+              <p class="text-xs text-gray-600 mb-2">求职意向：数据分析师</p>
+              <div class="mb-2">
+                <span class="text-xs font-medium text-gray-700">掌握技能：</span>
+                <div class="flex flex-wrap mt-1" id="candidate1Skills">
+                  <span class="com-skill px-2 py-1 bg-secondary rounded text-xs">Python</span>
+                  <span class="com-skill px-2 py-1 bg-secondary rounded text-xs">SQL</span>
+                  <span class="com-skill px-2 py-1 bg-secondary rounded text-xs">数据分析</span>
+                  <span class="com-skill px-2 py-1 bg-secondary rounded text-xs">机器学习</span>
+                </div>
+              </div>
+              <div class="skill-match-result text-xs text-gray-600"></div>
+            </div>
+            <div class="p-4 border border-gray-200 rounded-lg hover:border-enterprise transition-all">
+              <div class="flex justify-between items-center mb-2">
+                <h4 class="font-bold">李四 - 计算机科学</h4>
+                <button class="invite-btn px-2 py-1 bg-enterprise/10 text-enterprise rounded text-xs hover:bg-enterprise/20" data-candidate="李四">
+                  <i class="fa-solid fa-envelope mr-1"></i>邀约
+                </button>
+              </div>
+              <p class="text-xs text-gray-600 mb-2">求职意向：后端开发</p>
+              <div class="mb-2">
+                <span class="text-xs font-medium text-gray-700">掌握技能：</span>
+                <div class="flex flex-wrap mt-1" id="candidate2Skills">
+                  <span class="com-skill px-2 py-1 bg-secondary rounded text-xs">Java</span>
+                  <span class="com-skill px-2 py-1 bg-secondary rounded text-xs">SQL</span>
+                  <span class="com-skill px-2 py-1 bg-secondary rounded text-xs">SpringBoot</span>
+                </div>
+              </div>
+              <div class="skill-match-result text-xs text-gray-600"></div>
+            </div>
+          </div>
+          <div class="flex gap-4">
+            <button class="ent-prev-step px-4 py-2 bg-gray-200 text-gray-700 rounded-lg hover:bg-gray-300 transition-all">
+              上一步
+            </button>
+            <button class="ent-next-step px-4 py-2 bg-enterprise text-white rounded-lg hover:bg-enterprise/90 transition-all">
+              下一步：IM对话/解锁联系方式
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- 步骤5：IM对话/解锁联系方式 -->
+      <div class="ent-step-content hidden" data-step="5">
+        <div class="bg-white rounded-xl p-6 card-shadow">
+          <h3 class="text-lg font-bold mb-5 text-enterprise flex items-center">
+            <i class="fa-solid fa-comments mr-2 text-im"></i>IM对话/解锁联系方式
+          </h3>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
+            <!-- IM对话 -->
+            <div class="border border-gray-200 rounded-lg p-4">
+              <h4 class="font-bold mb-3 text-im">IM即时对话</h4>
+              <div class="h-40 bg-gray-50 rounded-lg p-2 mb-3 overflow-y-auto">
+                <div class="text-xs mb-2">
+                  <span class="bg-enterprise/10 text-enterprise px-2 py-1 rounded-l-lg rounded-r-none inline-block">HR：你好，邀请你面试我们的数据分析师岗位</span>
+                </div>
+                <div class="text-xs mb-2 text-right">
+                  <span class="bg-student/10 text-student px-2 py-1 rounded-r-lg rounded-l-none inline-block">张三：您好，请问面试时间是？</span>
+                </div>
+              </div>
+              <div class="flex gap-2">
+                <input type="text" placeholder="输入消息..." class="flex-1 p-2 border border-gray-200 rounded-lg text-xs outline-none focus:border-im">
+                <button class="px-3 py-2 bg-im text-white rounded-lg text-xs">发送</button>
+              </div>
+            </div>
+            <!-- 解锁联系方式 -->
+            <div class="border border-gray-200 rounded-lg p-4">
+              <h4 class="font-bold mb-3 text-im">解锁联系方式</h4>
+              <div class="space-y-3">
+                <div class="p-3 bg-gray-50 rounded-lg">
+                  <p class="text-sm">张三 - 数据分析师候选人</p>
+                  <p class="text-xs text-gray-500 mt-1">手机号：<span class="text-im">*******1234</span>（双方同意后解锁）</p>
+                  <p class="text-xs text-gray-500">邮箱：<span class="text-im">****@xxx.com</span>（双方同意后解锁）</p>
+                </div>
+                <button class="w-full px-3 py-2 bg-im text-white rounded-lg text-xs hover:bg-im/90">
+                  <i class="fa-solid fa-unlock mr-1"></i>双方同意解锁联系方式
+                </button>
+              </div>
+            </div>
+          </div>
+          <div class="flex gap-4">
+            <button class="ent-prev-step px-4 py-2 bg-gray-200 text-gray-700 rounded-lg hover:bg-gray-300 transition-all">
+              上一步
+            </button>
+            <button id="enterpriseSettlementBtn" class="px-4 py-2 bg-common text-white rounded-lg hover:bg-common/90 transition-all">
+              <i class="fa-solid fa-calculator mr-1"></i>结算中心
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- 新增：结算中心弹窗（默认隐藏） -->
+  <div id="settlementModal" class="fixed inset-0 bg-black/50 flex items-center justify-center z-50 hidden">
+    <div class="bg-white rounded-xl p-8 max-w-md w-full mx-4">
+      <div class="flex justify-between items-center mb-6">
+        <h3 class="text-xl font-bold text-primary flex items-center">
+          <i class="fa-solid fa-calculator mr-2"></i>结算中心
+        </h3>
+        <button id="closeModalBtn" class="text-gray-500 hover:text-gray-700">
+          <i class="fa-solid fa-xmark text-xl"></i>
+        </button>
+      </div>
+      <div id="settlementContent" class="space-y-4">
+        <!-- 内容会根据身份动态填充 -->
+      </div>
+      <button id="confirmPaymentBtn" class="w-full mt-6 py-3 bg-primary text-white rounded-lg font-medium hover:bg-primary/90 transition-all">
+        确认支付
+      </button>
+    </div>
+  </div>
+
+  <script>
+    // ===================== 基础交互：登录/注册切换 =====================
+    const loginTab = document.getElementById('loginTab');
+    const registerTab = document.getElementById('registerTab');
+    const loginForm = document.getElementById('loginForm');
+    const registerForm = document.getElementById('registerForm');
+
+    loginTab.addEventListener('click', () => {
+      loginTab.className = 'flex-1 py-2 text-primary font-medium border-b-2 border-primary';
+      registerTab.className = 'flex-1 py-2 text-gray-500 font-medium';
+      loginForm.classList.remove('hidden');
+      registerForm.classList.add('hidden');
+    });
+
+    registerTab.addEventListener('click', () => {
+      registerTab.className = 'flex-1 py-2 text-primary font-medium border-b-2 border-primary';
+      loginTab.className = 'flex-1 py-2 text-gray-500 font-medium';
+      registerForm.classList.remove('hidden');
+      loginForm.classList.add('hidden');
+    });
+
+    // ===================== 登录逻辑：无后端，直接跳转对应身份页 =====================
+    const loginBtn = document.getElementById('loginBtn');
+    const registerBtn = document.getElementById('registerBtn');
+    const logoutBtn = document.getElementById('logoutBtn');
+    const entLogoutBtn = document.getElementById('entLogoutBtn');
+
+    // 登录按钮
+    loginBtn.addEventListener('click', () => {
+      const selectedIdentity = document.querySelector('input[name="identity"]:checked').value;
+      loginPage.classList.add('page-hidden');
+      if (selectedIdentity === 'student') {
+        studentMainPage.classList.remove('page-hidden');
+      } else {
+        enterpriseMainPage.classList.remove('page-hidden');
+      }
+      alert('模拟登录成功，已进入对应身份页面！');
+    });
+
+    // 注册按钮（模拟注册，直接登录）
+    registerBtn.addEventListener('click', () => {
+      const selectedIdentity = document.querySelector('input[name="regIdentity"]:checked').value;
+      loginPage.classList.add('page-hidden');
+      if (selectedIdentity === 'student') {
+        studentMainPage.classList.remove('page-hidden');
+      } else {
+        enterpriseMainPage.classList.remove('page-hidden');
+      }
+      alert('模拟注册并登录成功，已进入对应身份页面！');
+    });
+
+    // 退出登录（学生端）
+    logoutBtn.addEventListener('click', () => {
+      studentMainPage.classList.add('page-hidden');
+      loginPage.classList.remove('page-hidden');
+    });
+
+    // 退出登录（企业端）
+    entLogoutBtn.addEventListener('click', () => {
+      enterpriseMainPage.classList.add('page-hidden');
+      loginPage.classList.remove('page-hidden');
+    });
+
+    // ===================== 学生端步骤切换 =====================
+    const studentStepBtns = document.querySelectorAll('.step-btn');
+    const studentStepContents = document.querySelectorAll('.step-content');
+    const studentNextBtns = document.querySelectorAll('.next-step');
+    const studentPrevBtns = document.querySelectorAll('.prev-step');
+
+    // 步骤按钮点击切换
+    studentStepBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        const step = btn.dataset.step;
+        // 重置所有步骤按钮样式
+        studentStepBtns.forEach(b => {
+          b.className = 'step-btn px-4 py-2 bg-gray-200 text-gray-600 rounded-lg';
+        });
+        // 激活当前步骤按钮
+        btn.className = 'step-btn px-4 py-2 bg-student text-white rounded-lg';
+        // 切换步骤内容
+        studentStepContents.forEach(content => {
+          content.classList.add('hidden');
+          if (content.dataset.step === step) {
+            content.classList.remove('hidden');
+            // 当切换到步骤3时，生成技能匹配结果
+            if (step === '3') {
+              generateStudentMatchResult();
+            }
+            // 当切换到步骤4时，计算岗位技能匹配度
+            if (step === '4') {
+              calculateJobSkillMatch();
+            }
+          }
+        });
+      });
+    });
+
+    // 下一步按钮
+    studentNextBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        const currentContent = btn.closest('.step-content');
+        const currentStep = parseInt(currentContent.dataset.step);
+        const nextStep = currentStep + 1;
+        // 切换步骤按钮
+        studentStepBtns.forEach(b => {
+          if (parseInt(b.dataset.step) === nextStep) {
+            b.click();
+          }
+        });
+      });
+    });
+
+    // 上一步按钮
+    studentPrevBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        const currentContent = btn.closest('.step-content');
+        const currentStep = parseInt(currentContent.dataset.step);
+        const prevStep = currentStep - 1;
+        // 切换步骤按钮
+        studentStepBtns.forEach(b => {
+          if (parseInt(b.dataset.step) === prevStep) {
+            b.click();
+          }
+        });
+      });
+    });
+
+    // 学生端权重滑块实时显示值
+    const skillWeight = document.getElementById('skillWeight');
+    const expWeight = document.getElementById('expWeight');
+    const cityWeight = document.getElementById('cityWeight');
+    const skillWeightVal = document.getElementById('skillWeightVal');
+    const expWeightVal = document.getElementById('expWeightVal');
+    const cityWeightVal = document.getElementById('cityWeightVal');
+
+    skillWeight.addEventListener('input', () => {
+      skillWeightVal.textContent = skillWeight.value;
+    });
+    expWeight.addEventListener('input', () => {
+      expWeightVal.textContent = expWeight.value;
+    });
+    cityWeight.addEventListener('input', () => {
+      cityWeightVal.textContent = cityWeight.value;
+    });
+
+    // ===================== 企业端步骤切换 =====================
+    const entStepBtns = document.querySelectorAll('.ent-step-btn');
+    const entStepContents = document.querySelectorAll('.ent-step-content');
+    const entNextBtns = document.querySelectorAll('.ent-next-step');
+    const entPrevBtns = document.querySelectorAll('.ent-prev-step');
+
+    // 步骤按钮点击切换
+    entStepBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        const step = btn.dataset.step;
+        // 重置所有步骤按钮样式
+        entStepBtns.forEach(b => {
+          b.className = 'ent-step-btn px-4 py-2 bg-gray-200 text-gray-600 rounded-lg';
+        });
+        // 激活当前步骤按钮
+        btn.className = 'ent-step-btn px-4 py-2 bg-enterprise text-white rounded-lg';
+        // 切换步骤内容
+        entStepContents.forEach(content => {
+          content.classList.add('hidden');
+          if (content.dataset.step === step) {
+            content.classList.remove('hidden');
+            // 当切换到步骤3时，生成企业端人才匹配结果
+            if (step === '3') {
+              generateEnterpriseMatchResult();
+            }
+            // 当切换到步骤4时，计算候选人技能匹配度
+            if (step === '4') {
+              calculateCandidateSkillMatch();
+            }
+          }
+        });
+      });
+    });
+
+    // 下一步按钮
+    entNextBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        const currentContent = btn.closest('.ent-step-content');
+        const currentStep = parseInt(currentContent.dataset.step);
+        const nextStep = currentStep + 1;
+        // 切换步骤按钮
+        entStepBtns.forEach(b => {
+          if (parseInt(b.dataset.step) === nextStep) {
+            b.click();
+          }
+        });
+      });
+    });
+
+    // 上一步按钮
+    entPrevBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        const currentContent = btn.closest('.ent-step-content');
+        const currentStep = parseInt(currentContent.dataset.step);
+        const prevStep = currentStep - 1;
+        // 切换步骤按钮
+        entStepBtns.forEach(b => {
+          if (parseInt(b.dataset.step) === prevStep) {
+            b.click();
+          }
+        });
+      });
+    });
+
+    // 企业端权重滑块实时显示值
+    const entSkillWeight = document.getElementById('entSkillWeight');
+    const entEduWeight = document.getElementById('entEduWeight');
+    const entExpWeight = document.getElementById('entExpWeight');
+    const entSkillWeightVal = document.getElementById('entSkillWeightVal');
+    const entEduWeightVal = document.getElementById('entEduWeightVal');
+    const entExpWeightVal = document.getElementById('entExpWeightVal');
+
+    entSkillWeight.addEventListener('input', () => {
+      entSkillWeightVal.textContent = entSkillWeight.value;
+    });
+    entEduWeight.addEventListener('input', () => {
+      entEduWeightVal.textContent = entEduWeight.value;
+    });
+    entExpWeight.addEventListener('input', () => {
+      entExpWeightVal.textContent = entExpWeight.value;
+    });
+
+    // ===================== 技能标签点击变色（优化：记录选中技能） =====================
+    const skillTags = document.querySelectorAll('.skill-tag');
+    const comSkillTags = document.querySelectorAll('.com-skill');
+    
+    // 存储选中的技能
+    let selectedStudentSkills = [];
+    let selectedEnterpriseSkills = [];
+    
+    skillTags.forEach(tag => {
+      tag.addEventListener('click', () => {
+        tag.classList.toggle('bg-primary');
+        tag.classList.toggle('bg-secondary');
+        tag.classList.toggle('text-white');
+        
+        const skill = tag.dataset.skill;
+        // 更新选中的学生技能列表
+        if (tag.classList.contains('bg-primary')) {
+          if (!selectedStudentSkills.includes(skill)) {
+            selectedStudentSkills.push(skill);
+          }
+        } else {
+          selectedStudentSkills = selectedStudentSkills.filter(s => s !== skill);
+        }
+      });
+    });
+    
+    comSkillTags.forEach(tag => {
+      tag.addEventListener('click', () => {
+        tag.classList.toggle('bg-primary');
+        tag.classList.toggle('bg-secondary');
+        tag.classList.toggle('text-white');
+        
+        const skill = tag.dataset.skill;
+        // 更新选中的企业技能列表
+        if (tag.classList.contains('bg-primary')) {
+          if (!selectedEnterpriseSkills.includes(skill)) {
+            selectedEnterpriseSkills.push(skill);
+          }
+        } else {
+          selectedEnterpriseSkills = selectedEnterpriseSkills.filter(s => s !== skill);
+        }
+      });
+    });
+
+    // ===================== 核心优化：学生端岗位匹配算法 =====================
+    function generateStudentMatchResult() {
+      const studentMatchResult = document.getElementById('studentMatchResult');
+      
+      // 定义岗位数据
+      const jobs = [
+        {
+          name: "数据分析师",
+          company: "互联网科技公司",
+          requiredSkills: ["Python", "SQL", "数据分析", "可视化"],
+          baseMatchRate: 85
+        },
+        {
+          name: "后端开发工程师",
+          company: "金融科技公司",
+          requiredSkills: ["Java", "SQL", "SpringBoot"],
+          baseMatchRate: 70
+        }
+      ];
+      
+      // 计算匹配度（结合选中的技能和权重）
+      let html = '';
+      jobs.forEach(job => {
+        // 计算技能匹配度
+        const matchedSkills = job.requiredSkills.filter(skill => selectedStudentSkills.includes(skill));
+        const skillMatchRate = selectedStudentSkills.length > 0 
+          ? (matchedSkills.length / job.requiredSkills.length) * 100 
+          : job.baseMatchRate;
+        
+        // 结合用户设置的权重（技能权重 + 经验权重 + 城市权重）
+        const finalMatchRate = Math.round(
+          (skillMatchRate * (skillWeight.value / 100)) + 
+          (job.baseMatchRate * (expWeight.value / 100)) + 
+          (job.baseMatchRate * (cityWeight.value / 100))
+        );
+        
+        // 生成技能匹配展示
+        let skillHtml = '';
+        job.requiredSkills.forEach(skill => {
+          const isMatched = selectedStudentSkills.includes(skill);
+          skillHtml += `<span class="${isMatched ? 'match-skill' : 'unmatch-skill'}">${skill}</span>`;
+        });
+        
+        html += `
+          <div class="p-4 bg-secondary rounded-lg">
+            <div class="flex justify-between mb-2">
+              <h4 class="font-bold">${job.name}</h4>
+              <span class="text-sm text-primary">${job.company}</span>
+            </div>
+            <div class="w-full bg-gray-200 rounded-full h-2.5 mb-2">
+              <div class="bg-student h-2.5 rounded-full" style="width: ${finalMatchRate}%"></div>
+            </div>
+            <p class="text-xs mb-2">匹配度：${finalMatchRate}%（技能匹配：${Math.round(skillMatchRate)}% + 权重调整）</p>
+            <p class="text-xs mb-3">
+              <span class="text-gray-700 font-medium">技能匹配：</span><br>
+              ${skillHtml}
+            </p>
+            <p class="text-xs">
+              <span class="text-green-600">已匹配：${matchedSkills.length}/${job.requiredSkills.length} 项技能</span>
+            </p>
+          </div>
+        `;
+      });
+      
+      studentMatchResult.innerHTML = html;
+    }
+
+    // ===================== 核心优化：计算学生端岗位技能匹配度 =====================
+    function calculateJobSkillMatch() {
+      // 岗位1：数据分析师 - 字节跳动
+      const job1Skills = ["Python", "SQL", "数据分析", "可视化"];
+      const matchedJob1Skills = job1Skills.filter(skill => selectedStudentSkills.includes(skill));
+      const job1MatchRate = (matchedJob1Skills.length / job1Skills.length) * 100;
+      
+      // 更新岗位1技能展示
+      const job1SkillsEl = document.getElementById('job1Skills');
+      let job1SkillsHtml = '';
+      job1Skills.forEach(skill => {
+        const isMatched = selectedStudentSkills.includes(skill);
+        job1SkillsHtml += `<span class="skill-tag px-2 py-1 ${isMatched ? 'bg-green-100 text-green-700' : 'bg-red-100 text-red-700'} rounded text-xs">${skill}</span>`;
+      });
+      job1SkillsEl.innerHTML = job1SkillsHtml;
+      
+      // 更新匹配结果
+      document.querySelectorAll('.skill-match-result')[0].innerHTML = 
+        `技能匹配度：${Math.round(job1MatchRate)}%（${matchedJob1Skills.length}/${job1Skills.length} 项技能匹配）`;
+      
+      // 岗位2：后端开发 - 阿里云
+      const job2Skills = ["Java", "SpringBoot", "MySQL"];
+      const matchedJob2Skills = job2Skills.filter(skill => selectedStudentSkills.includes(skill));
+      const job2MatchRate = (matchedJob2Skills.length / job2Skills.length) * 100;
+      
+      // 更新岗位2技能展示
+      const job2SkillsEl = document.getElementById('job2Skills');
+      let job2SkillsHtml = '';
+      job2Skills.forEach(skill => {
+        const isMatched = selectedStudentSkills.includes(skill);
+        job2SkillsHtml += `<span class="skill-tag px-2 py-1 ${isMatched ? 'bg-green-100 text-green-700' : 'bg-red-100 text-red-700'} rounded text-xs">${skill}</span>`;
+      });
+      job2SkillsEl.innerHTML = job2SkillsHtml;
+      
+      // 更新匹配结果
+      document.querySelectorAll('.skill-match-result')[1].innerHTML = 
+        `技能匹配度：${Math.round(job2MatchRate)}%（${matchedJob2Skills.length}/${job2Skills.length} 项技能匹配）`;
+    }
+
+    // ===================== 核心优化：企业端人才匹配算法 =====================
+    function generateEnterpriseMatchResult() {
+      const enterpriseMatchResult = document.getElementById('enterpriseMatchResult');
+      
+      // 定义候选人数据
+      const candidates = [
+        {
+          name: "张三",
+          major: "数据科学专业",
+          skills: ["Python", "SQL", "数据分析", "机器学习"],
+          baseMatchRate: 90
+        },
+        {
+          name: "李四",
+          major: "计算机科学专业",
+          skills: ["Java", "SQL", "SpringBoot"],
+          baseMatchRate: 75
+        }
+      ];
+      
+      // 计算匹配度（结合选中的技能和企业权重）
+      let html = '';
+      candidates.forEach(candidate => {
+        // 计算技能匹配度
+        const matchedSkills = candidate.skills.filter(skill => selectedEnterpriseSkills.includes(skill));
+        const skillMatchRate = selectedEnterpriseSkills.length > 0 
+          ? (matchedSkills.length / selectedEnterpriseSkills.length) * 100 
+          : candidate.baseMatchRate;
+        
+        // 结合企业设置的权重
+        const finalMatchRate = Math.round(
+          (skillMatchRate * (entSkillWeight.value / 100)) + 
+          (candidate.baseMatchRate * (entEduWeight.value / 100)) + 
+          (candidate.baseMatchRate * (entExpWeight.value / 100))
+        );
+        
+        // 生成技能匹配展示
+        let skillHtml = '';
+        candidate.skills.forEach(skill => {
+          const isMatched = selectedEnterpriseSkills.includes(skill);
+          skillHtml += `<span class="${isMatched ? 'match-skill' : 'unmatch-skill'}">${skill}</span>`;
+        });
+        
+        html += `
+          <div class="p-4 bg-secondary rounded-lg">
+            <div class="flex justify-between mb-2">
+              <h4 class="font-bold">${candidate.name}</h4>
+              <span class="text-sm text-enterprise">${candidate.major}</span>
+            </div>
+            <div class="w-full bg-gray-200 rounded-full h-2.5 mb-2">
+              <div class="bg-enterprise h-2.5 rounded-full" style="width: ${finalMatchRate}%"></div>
+            </div>
+            <p class="text-xs mb-2">匹配度：${finalMatchRate}%（技能匹配：${Math.round(skillMatchRate)}% + 权重调整）</p>
+            <p class="text-xs mb-3">
+              <span class="text-gray-700 font-medium">技能匹配：</span><br>
+              ${skillHtml}
+            </p>
+            <p class="text-xs">
+              <span class="text-green-600">已匹配：${matchedSkills.length}/${selectedEnterpriseSkills.length > 0 ? selectedEnterpriseSkills.length : candidate.skills.length} 项技能</span>
+            </p>
+          </div>
+        `;
+      });
+      
+      enterpriseMatchResult.innerHTML = html;
+    }
+
+    // ===================== 核心优化：计算企业端候选人技能匹配度 =====================
+    function calculateCandidateSkillMatch() {
+      // 候选人1：张三
+      const candidate1Skills = ["Python", "SQL", "数据分析", "机器学习"];
+      const matchedCandidate1Skills = candidate1Skills.filter(skill => selectedEnterpriseSkills.includes(skill));
+      const candidate1MatchRate = selectedEnterpriseSkills.length > 0 
+        ? (matchedCandidate1Skills.length / selectedEnterpriseSkills.length) * 100 
+        : 90;
+      
+      // 更新候选人1技能展示
+      const candidate1SkillsEl = document.getElementById('candidate1Skills');
+      let candidate1SkillsHtml = '';
+      candidate1Skills.forEach(skill => {
+        const isMatched = selectedEnterpriseSkills.includes(skill);
+        candidate1SkillsHtml += `<span class="com-skill px-2 py-1 ${isMatched ? 'bg-green-100 text-green-700' : 'bg-red-100 text-red-700'} rounded text-xs">${skill}</span>`;
+      });
+      candidate1SkillsEl.innerHTML = candidate1SkillsHtml;
+      
+      // 更新匹配结果
+      document.querySelectorAll('.skill-match-result')[2].innerHTML = 
+        `技能匹配度：${Math.round(candidate1MatchRate)}%（${matchedCandidate1Skills.length}/${selectedEnterpriseSkills.length > 0 ? selectedEnterpriseSkills.length : candidate1Skills.length} 项技能匹配）`;
+      
+      // 候选人2：李四
+      const candidate2Skills = ["Java", "SQL", "SpringBoot"];
+      const matchedCandidate2Skills = candidate2Skills.filter(skill => selectedEnterpriseSkills.includes(skill));
+      const candidate2MatchRate = selectedEnterpriseSkills.length > 0 
+        ? (matchedCandidate2Skills.length / selectedEnterpriseSkills.length) * 100 
+        : 75;
+      
+      // 更新候选人2技能展示
+      const candidate2SkillsEl = document.getElementById('candidate2Skills');
+      let candidate2SkillsHtml = '';
+      candidate2Skills.forEach(skill => {
+        const isMatched = selectedEnterpriseSkills.includes(skill);
+        candidate2SkillsHtml += `<span class="com-skill px-2 py-1 ${isMatched ? 'bg-green-100 text-green-700' : 'bg-red-100 text-red-700'} rounded text-xs">${skill}</span>`;
+      });
+      candidate2SkillsEl.innerHTML = candidate2SkillsHtml;
+      
+      // 更新匹配结果
+      document.querySelectorAll('.skill-match-result')[3].innerHTML = 
+        `技能匹配度：${Math.round(candidate2MatchRate)}%（${matchedCandidate2Skills.length}/${selectedEnterpriseSkills.length > 0 ? selectedEnterpriseSkills.length : candidate2Skills.length} 项技能匹配）`;
+    }
+
+    // ===================== 新增：学生端投递按钮功能 =====================
+    const applyBtns = document.querySelectorAll('.apply-btn');
+    applyBtns.forEach(btn => {
+      btn.addEventListener('click', function() {
+        const jobName = this.dataset.job;
+        // 更改按钮样式和文字
+        this.innerHTML = '<i class="fa-solid fa-check mr-1"></i>已投递';
+        this.classList.remove('bg-student/10', 'text-student', 'hover:bg-student/20');
+        this.classList.add('applied');
+        this.disabled = true; // 禁用按钮防止重复点击
+        alert(`已成功投递【${jobName}】岗位！`);
+      });
+    });
+
+    // ===================== 新增：企业端邀约按钮功能 =====================
+    const inviteBtns = document.querySelectorAll('.invite-btn');
+    inviteBtns.forEach(btn => {
+      btn.addEventListener('click', function() {
+        const candidateName = this.dataset.candidate;
+        // 更改按钮样式和文字
+        this.innerHTML = '<i class="fa-solid fa-check mr-1"></i>已邀约';
+        this.classList.remove('bg-enterprise/10', 'text-enterprise', 'hover:bg-enterprise/20');
+        this.classList.add('invited');
+        this.disabled = true; // 禁用按钮防止重复点击
+        alert(`已成功向【${candidateName}】发送面试邀约！`);
+      });
+    });
+
+    // ===================== 新增：结算中心功能 =====================
+    const studentSettlementBtn = document.getElementById('studentSettlementBtn');
+    const enterpriseSettlementBtn = document.getElementById('enterpriseSettlementBtn');
+    const settlementModal = document.getElementById('settlementModal');
+    const closeModalBtn = document.getElementById('closeModalBtn');
+    const settlementContent = document.getElementById('settlementContent');
+    const confirmPaymentBtn = document.getElementById('confirmPaymentBtn');
+    let currentIdentity = 'student'; // 默认身份
+
+    // 学生端结算中心
+    studentSettlementBtn.addEventListener('click', () => {
+      currentIdentity = 'student';
+      settlementContent.innerHTML = `
+        <div class="p-3 bg-gray-50 rounded-lg">
+          <h4 class="font-bold text-lg mb-2">学生端费用清单</h4>
+          <div class="flex justify-between py-2 border-b border-gray-100">
+            <span>简历缺点分析</span>
+            <span class="text-im">¥9.9</span>
+          </div>
+          <div class="flex justify-between py-2 border-b border-gray-100">
+            <span>名师直播课（单节）</span>
+            <span class="text-im">¥19.9</span>
+          </div>
+          <div class="flex justify-between py-2 border-b border-gray-100">
+            <span>职业指导报告单</span>
+            <span class="text-im">¥29.9</span>
+          </div>
+          <div class="flex justify-between py-2 font-bold mt-2">
+            <span>总计</span>
+            <span class="text-primary">¥59.7</span>
+          </div>
+        </div>
+        <div class="mt-4">
+          <label class="block text-sm font-medium mb-2">支付方式</label>
+          <div class="flex gap-4">
+            <label class="flex items-center gap-2 cursor-pointer">
+              <input type="radio" name="payment" value="wechat" checked class="accent-green-500">
+              <span><i class="fa-brands fa-weixin text-green-500 mr-1"></i>微信支付</span>
+            </label>
+            <label class="flex items-center gap-2 cursor-pointer">
+              <input type="radio" name="payment" value="alipay" class="accent-blue-500">
+              <span><i class="fa-brands fa-alipay text-blue-500 mr-1"></i>支付宝</span>
+            </label>
+          </div>
+        </div>
+      `;
+      settlementModal.classList.remove('hidden');
+    });
+
+    // 企业端结算中心
+    enterpriseSettlementBtn.addEventListener('click', () => {
+      currentIdentity = 'enterprise';
+      settlementContent.innerHTML = `
+        <div class="p-3 bg-gray-50 rounded-lg">
+          <h4 class="font-bold text-lg mb-2">企业端费用清单</h4>
+          <div class="flex justify-between py-2 border-b border-gray-100">
+            <span>人才解锁联系方式（每人）</span>
+            <span class="text-im">¥19.9</span>
+          </div>
+          <div class="flex justify-between py-2 border-b border-gray-100">
+            <span>岗位发布（月度）</span>
+            <span class="text-im">¥99.9</span>
+          </div>
+          <div class="flex justify-between py-2 border-b border-gray-100">
+            <span>精准人才推荐（10人次）</span>
+            <span class="text-im">¥199.9</span>
+          </div>
+          <div class="flex justify-between py-2 font-bold mt-2">
+            <span>总计</span>
+            <span class="text-primary">¥319.7</span>
+          </div>
+        </div>
+        <div class="mt-4">
+          <label class="block text-sm font-medium mb-2">支付方式</label>
+          <div class="flex gap-4">
+            <label class="flex items-center gap-2 cursor-pointer">
+              <input type="radio" name="payment" value="wechat" checked class="accent-green-500">
+              <span><i class="fa-brands fa-weixin text-green-500 mr-1"></i>微信支付</span>
+            </label>
+            <label class="flex items-center gap-2 cursor-pointer">
+              <input type="radio" name="payment" value="alipay" class="accent-blue-500">
+              <span><i class="fa-brands fa-alipay text-blue-500 mr-1"></i>支付宝</span>
+            </label>
+            <label class="flex items-center gap-2 cursor-pointer">
+              <input type="radio" name="payment" value="company" class="accent-purple-500">
+              <span><i class="fa-solid fa-building-columns text-purple-500 mr-1"></i>企业对公</span>
+            </label>
+          </div>
+        </div>
+      `;
+      settlementModal.classList.remove('hidden');
+    });
+
+    // 关闭结算中心弹窗
+    closeModalBtn.addEventListener('click', () => {
+      settlementModal.classList.add('hidden');
+    });
+
+    // 确认支付
+    confirmPaymentBtn.addEventListener('click', () => {
+      const paymentMethod = document.querySelector('input[name="payment"]:checked').value;
+      let paymentText = '';
+      if (paymentMethod === 'wechat') paymentText = '微信支付';
+      else if (paymentMethod === 'alipay') paymentText = '支付宝';
+      else if (paymentMethod === 'company') paymentText = '企业对公';
+      
+      alert(`
+        ${currentIdentity === 'student' ? '学生端' : '企业端'}支付成功！
+        支付方式：${paymentText}
+        感谢你的使用，服务已开通！
+      `);
+      settlementModal.classList.add('hidden');
+    });
+
+    // 点击弹窗外层关闭
+    settlementModal.addEventListener('click', (e) => {
+      if (e.target === settlementModal) {
+        settlementModal.classList.add('hidden');
+      }
+    });
+  </script>
+</body>
+</html>
